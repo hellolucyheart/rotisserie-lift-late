@@ -42,6 +42,8 @@ def compose_excuse() -> str:
 
 def main() -> None:
     excuse = compose_excuse()
+    # Write exactly the one line, with no trailing newline: the judge
+    # reads the file as the excuse itself, nothing around it.
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
         handle.write(excuse)
